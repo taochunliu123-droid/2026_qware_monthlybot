@@ -1,0 +1,14 @@
+:root{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#e9f2ff;background:#090e1b;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;display:flex;flex-direction:column;min-height:100dvh}header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:24px clamp(18px,4vw,56px);border-bottom:1px solid #24314b}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,44px)}.eyebrow{font-size:13px;color:#8fa9cd;margin-bottom:8px}label{font-size:13px;color:#b5c8e4}select{display:block;margin-top:6px;padding:8px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,340px);flex:1}
+.stage{position:relative;min-height:480px;background:radial-gradient(ellipse,#172545,#070b15 70%)}#space{position:absolute;inset:0}canvas{display:block;touch-action:none}
+.hint,.reset{position:absolute;bottom:18px}.hint{left:18px;color:#99b0d1;font-size:12px;pointer-events:none}.reset{right:18px}
+aside{padding:24px;border-left:1px solid #24314b;background:#10182a;min-width:0}.total{font-size:50px;font-weight:700;font-variant-numeric:tabular-nums}
+#status{color:#a9bad7;margin:8px 0 18px}ul{list-style:none;padding:0;margin:0}li{margin-bottom:9px}
+button,select{font:inherit;color:inherit;background:#19253d;border:1px solid #374c70;border-radius:9px;padding:8px 12px}button{cursor:pointer}button:hover,button:focus-visible{background:#253a5a}
+li button{width:100%;text-align:left;display:flex;align-items:center;gap:9px;overflow-wrap:anywhere}li strong{margin-left:auto;white-space:nowrap}.dot{width:8px;height:8px;flex:none;border-radius:50%}
+#crumb{margin-bottom:12px}#crumb button{margin:0 4px 4px 0;font-size:12px}
+@media(max-width:700px){main{display:block}.stage{min-height:390px}aside{border-left:0;border-top:1px solid #24314b}}
+dialog{width:min(360px,calc(100% - 32px));padding:24px;border:1px solid #374c70;border-radius:12px;background:#10182a;color:#e9f2ff}
+dialog::backdrop{background:#050811cf}dialog label,dialog input{display:block;width:100%}dialog label{margin-top:14px}dialog input{margin-top:6px;padding:8px;border:1px solid #374c70;border-radius:7px;background:#0b1224;color:inherit}#signin-status{color:#f1aabb;margin:12px 0}
