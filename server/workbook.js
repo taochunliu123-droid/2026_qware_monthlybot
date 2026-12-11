@@ -33,11 +33,48 @@ export function toTree(entries) {
 const normalize = value => String(value ?? '').normalize('NFKC').trim();
 const classify = /^(?:分類|類別)\s*([1-4])$/;
 const grand = /^(?:總計|合計|Grand Total)$/i;
-const subtotal = /\s+(?:總計|小計|Total)$/i;
+const subtotal = /\s+(?:總計|合計|小計|Total)$/i;
+
+// Raw case list: one row per case, header row has 分類1～4 and no count column.
+function readRawSheet(workbook, sheetName) {
+  const found = [];
+  for (const sheet of workbook.worksheets) {
+    if (sheetName && sheet.name !== sheetName) continue;
+    for (let number = 1; number <= Math.min(10, sheet.rowCount); number++) {
+      const columns = [];
+      let countColumn = false;
+      sheet.getRow(number).eachCell((cell,index) => {
+        const text = normalize(cell.text);
+        const match = text.match(classify);
+        if (match) columns[Number(match[1])-1] = index;
+        if (/^(?:計數|件數|Count)(?:$|\s|[-:])/i.test(text)) countColumn = true;
+      });
+      if (columns.filter(Boolean).length === 4 && !countColumn) {
+        found.push({sheet,number,columns});
+        break;
+      }
+    }
+  }
+  if (found.length !== 1) return null;
+  const {sheet,number,columns} = found[0];
+  const counts = new Map();
+  for (let index = number+1; index <= sheet.rowCount; index++) {
+    const row = sheet.getRow(index);
+    if (!row.hasValues) continue;
+    const path = columns.map(column => normalize(row.getCell(column).text) || '（未分類）');
+    if (path.every(label => label === '（未分類）')) continue;
+    const key = JSON.stringify(path);
+    counts.set(key,(counts.get(key) ?? 0) + 1);
+  }
+  if (!counts.size) return null;
+  return toTree([...counts].map(([key,count]) => ({path:JSON.parse(key),count})));
+}
 
 export async function readWorkbook(bytes, sheetName) {
   const workbook = new ExcelJS.Workbook();
   await workbook.xlsx.load(bytes);
+  const raw = readRawSheet(workbook, sheetName);
+  if (raw) return raw;
   const candidates = [];
   for (const sheet of workbook.worksheets) {
     if (sheetName && sheet.name !== sheetName) continue;
