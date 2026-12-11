@@ -33,7 +33,7 @@ export function toTree(entries) {
 const normalize = value => String(value ?? '').normalize('NFKC').trim();
 const classify = /^(?:分類|類別)\s*([1-4])$/;
 const grand = /^(?:總計|合計|Grand Total)$/i;
-const subtotal = /\s+(?:總計|合計|小計|Total)$/i;
+const subtotal = /\s+(?:總計|小計|Total)$/i;
 
 export async function readWorkbook(bytes, sheetName) {
   const workbook = new ExcelJS.Workbook();
