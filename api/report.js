@@ -115,7 +115,7 @@ export default async function handler(req,res) {
       return send(422,{error:message});
     }
   } catch (error) {
-    console.error('Drive request failed',error.code ?? error.response?.status ?? error.name);
+    console.error('Drive request failed',error.code ?? error.response?.status ?? error.name,String(error.message ?? '').slice(0,200));
     return send(502,{error:'無法讀取 Google Drive。請確認授權和資料夾共享設定。'});
   }
 }
